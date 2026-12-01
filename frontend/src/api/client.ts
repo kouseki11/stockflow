@@ -67,6 +67,12 @@ export function toApiError(status: number, payload: unknown): ApiError {
       details: parseFieldErrors(envelope.details),
     })
   }
+  if (status >= 502 && status <= 504) {
+    return new ApiError(status, {
+      code: 'SERVER_UNAVAILABLE',
+      message: `The API server is unavailable (status ${status}). Check that the backend is running.`,
+    })
+  }
   return new ApiError(status, {
     code: 'UNEXPECTED_RESPONSE',
     message: `Server responded with status ${status}`,

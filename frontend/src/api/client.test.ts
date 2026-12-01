@@ -24,9 +24,13 @@ describe('toApiError', () => {
   })
 
   it('falls back for bodies that are not the error envelope', () => {
-    const err = toApiError(502, undefined)
+    const err = toApiError(500, '<html>oops</html>')
     expect(err.code).toBe('UNEXPECTED_RESPONSE')
-    expect(err.message).toBe('Server responded with status 502')
+    expect(err.message).toBe('Server responded with status 500')
+  })
+
+  it('reports gateway errors as the backend being unavailable', () => {
+    expect(toApiError(502, undefined).code).toBe('SERVER_UNAVAILABLE')
   })
 })
 
