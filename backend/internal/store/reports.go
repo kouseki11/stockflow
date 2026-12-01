@@ -5,7 +5,6 @@ import (
 	"time"
 )
 
-// ReportTimeZone decides which calendar day an order belongs to.
 const ReportTimeZone = "Asia/Jakarta"
 
 type Summary struct {
@@ -37,8 +36,6 @@ type DailySales struct {
 	Revenue        int64  `json:"revenue"`
 }
 
-// DailySales counts only orders that are still CREATED towards revenue and
-// units; cancelled orders on that day are reported separately.
 func (s *Store) DailySales(ctx context.Context, day time.Time) (DailySales, error) {
 	out := DailySales{Date: day.Format(time.DateOnly), TimeZone: ReportTimeZone}
 	err := s.pool.QueryRow(ctx, `

@@ -104,8 +104,6 @@ input:disabled {
   white-space: nowrap;
 }
 
-/* Layout */
-
 .topbar {
   display: flex;
   align-items: center;
@@ -186,8 +184,6 @@ main {
   font-size: 15px;
   font-weight: 600;
 }
-
-/* Buttons */
 
 .button {
   display: inline-flex;
@@ -275,8 +271,6 @@ main {
   text-decoration: underline;
 }
 
-/* Summary cards */
-
 .cards {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -335,8 +329,6 @@ main {
   font-size: 12px;
 }
 
-/* Toolbar */
-
 .toolbar {
   display: flex;
   gap: 12px;
@@ -370,8 +362,6 @@ main {
   color: var(--text);
   box-shadow: var(--shadow);
 }
-
-/* Tables */
 
 .table-wrap {
   overflow-x: auto;
@@ -465,8 +455,6 @@ main {
   font-weight: 600;
 }
 
-/* Skeleton */
-
 .skeleton {
   display: block;
   height: 12px;
@@ -493,8 +481,6 @@ main {
     background-position: -200% 0;
   }
 }
-
-/* Badges */
 
 .badge {
   display: inline-block;
@@ -524,8 +510,6 @@ main {
   background: #eef0f3;
   color: var(--muted);
 }
-
-/* States */
 
 .state {
   display: flex;
@@ -594,8 +578,6 @@ main {
   align-items: center;
   gap: 10px;
 }
-
-/* Forms */
 
 .field {
   display: flex;
@@ -686,8 +668,6 @@ main {
   align-self: flex-start;
 }
 
-/* Order form */
-
 .order-lines {
   display: flex;
   flex-direction: column;
@@ -765,8 +745,6 @@ main {
   font-weight: 500;
 }
 
-/* Modal */
-
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -827,8 +805,6 @@ main {
   padding: 14px 20px;
   border-top: 1px solid var(--border);
 }
-
-/* Toasts */
 
 .toasts {
   position: fixed;

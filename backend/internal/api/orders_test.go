@@ -23,8 +23,6 @@ func TestCreateOrderInsufficientStockWritesNothing(t *testing.T) {
 	if e.Error.Code != "INSUFFICIENT_STOCK" || e.Error.SKU != "BBB" || e.Error.Available == nil || *e.Error.Available != 3 {
 		t.Fatalf("unexpected error body: %s", res.body)
 	}
-	// AAA sorts first, so its decrement already ran inside the transaction
-	// before BBB failed; it must have been rolled back.
 	if got := stockOf(t, "AAA"); got != 50 {
 		t.Errorf("AAA stock = %d, want 50", got)
 	}

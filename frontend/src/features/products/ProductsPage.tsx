@@ -35,8 +35,6 @@ export function ProductsPage() {
   const [dialog, setDialog] = useState<Dialog>(null)
   const debouncedSearch = useDebounce(search, 300)
 
-  // The page belongs to one search/filter combination; changing either
-  // starts again from page 1.
   const filterKey = `${debouncedSearch}\u0000${status}`
   const [paging, setPaging] = useState({ filterKey, page: 1 })
   const page = paging.filterKey === filterKey ? paging.page : 1

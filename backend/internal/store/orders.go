@@ -110,13 +110,6 @@ func requestHash(customer string, lines []orderLine) string {
 	return hex.EncodeToString(sum[:])
 }
 
-// CreateOrder validates everything, then decrements stock for every line in a
-// single transaction. Each decrement is a guarded UPDATE (stock >= qty), so
-// concurrent orders cannot oversell; rows are locked in sku order so two
-// orders touching the same products cannot deadlock each other.
-//
-// With a non-empty idempotencyKey, a retry of the same request returns the
-// original order (replayed = true) instead of creating a second one.
 func (s *Store) CreateOrder(ctx context.Context, in OrderInput, idempotencyKey string) (order Order, replayed bool, err error) {
 	customer, lines, err := validateOrder(in)
 	if err != nil {
@@ -325,8 +318,6 @@ func (s *Store) ListOrders(ctx context.Context, page, limit int) ([]OrderSummary
 	return orders, total, rows.Err()
 }
 
-// CancelOrder flips the status with a guarded UPDATE, so of two concurrent
-// cancels only one restores stock; the other gets ErrOrderCancelled.
 func (s *Store) CancelOrder(ctx context.Context, id int) (Order, error) {
 	err := s.inTx(ctx, func(tx pgx.Tx) error {
 		tag, err := tx.Exec(ctx,

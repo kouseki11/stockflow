@@ -15,7 +15,6 @@ function sentenceCase(s: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1)
 }
 
-/** Validates a whole-number text field; returns an error message or undefined. */
 export function checkInteger(raw: string, { min, max }: { min: number; max: number }): string | undefined {
   const value = raw.trim()
   if (value === '') return 'Required'
@@ -153,10 +152,6 @@ export function validateOrderDraft(draft: OrderDraft): ValidationResult<CreateOr
 
 const itemFieldPattern = /^items\[(\d+)\]\.(sku|qty)$/
 
-/**
- * Maps the server's 400 details (e.g. "items[1].sku") back onto the draft
- * lines. lineKeys must be in the order the items were submitted.
- */
 export function orderErrorsFromServer(details: FieldError[], lineKeys: string[]): OrderDraftErrors {
   const errors: OrderDraftErrors = { lines: {} }
   const general: string[] = []

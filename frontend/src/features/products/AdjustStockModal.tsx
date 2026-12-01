@@ -25,7 +25,6 @@ export function AdjustStockModal({ product, onClose }: { product: Product; onClo
     },
     onError: (err) => {
       if (err instanceof ApiError && err.isInsufficientStock) {
-        // The list may be showing an older stock level; refresh it.
         void queryClient.invalidateQueries({ queryKey: queryKeys.products })
       }
     },

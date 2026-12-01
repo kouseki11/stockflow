@@ -4,7 +4,6 @@ export function formatNumber(n: number): string {
   return sign + digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.')
 }
 
-/** 1234567 -> "Rp 1.234.567" */
 export function formatRupiah(n: number): string {
   return `Rp ${formatNumber(n)}`
 }
@@ -22,7 +21,6 @@ const dateTime = new Intl.DateTimeFormat('en-GB', {
   minute: '2-digit',
 })
 
-/** "just now", "5m ago", "2h ago", "3d ago", then an absolute date after 30 days. */
 export function timeAgo(iso: string | null, now: number = Date.now()): string {
   if (!iso) return 'Never'
   const then = Date.parse(iso)
@@ -39,7 +37,6 @@ export function formatDateTime(iso: string): string {
   return dateTime.format(Date.parse(iso))
 }
 
-/** Today's date as YYYY-MM-DD in Asia/Jakarta, matching the sales report. */
 export function jakartaToday(now: Date = new Date()): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(now)
 }

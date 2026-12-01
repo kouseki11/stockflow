@@ -14,8 +14,6 @@ export const queryKeys = {
   dailySales: (date: string) => ['reports', 'daily-sales', date] as const,
 }
 
-// Any write that touches stock can change product rows, movement history,
-// summary cards and sales figures, so all of them are refetched.
 export function invalidateAfterStockChange(client: QueryClient): Promise<void> {
   return Promise.all([
     client.invalidateQueries({ queryKey: queryKeys.products }),

@@ -35,8 +35,6 @@ export function NewOrderPage() {
   const [draft, setDraft] = useState<OrderDraft>(() => ({ customer: '', lines: [emptyLine()] }))
   const [errors, setErrors] = useState<OrderDraftErrors>(noErrors)
   const [conflict, setConflict] = useState<StockConflict | null>(null)
-  // The same key is reused when the user retries an unchanged draft (e.g.
-  // after a network error), so the server can never create the order twice.
   const idempotencyKey = useRef(newKey())
 
   const options = useQuery({

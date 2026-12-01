@@ -31,7 +31,6 @@ type Movement struct {
 	CreatedAt time.Time `json:"created_at"`
 }
 
-// ProductInput uses pointers so "missing" and "zero" can be told apart.
 type ProductInput struct {
 	SKU      *string `json:"sku"`
 	Name     *string `json:"name"`
@@ -53,8 +52,6 @@ const (
 	StatusLowStock = "low_stock"
 )
 
-// last_movement_at is derived from stock_movements instead of being stored on
-// the product row; the (product_id, created_at DESC) index keeps it cheap.
 const productColumns = `p.id, p.sku, p.name, p.price, p.stock, p.is_active, p.created_at,
 	(SELECT max(m.created_at) FROM stock_movements m WHERE m.product_id = p.id)`
 
@@ -168,8 +165,6 @@ func validateProduct(in ProductInput, creating bool) (sku, name string, err erro
 	return sku, name, verr.orNil()
 }
 
-// CreateProduct records a non-zero initial stock as an "in" movement so the
-// movement history always explains the current stock level.
 func (s *Store) CreateProduct(ctx context.Context, in ProductInput) (Product, error) {
 	sku, name, err := validateProduct(in, true)
 	if err != nil {
@@ -208,9 +203,6 @@ func (s *Store) CreateProduct(ctx context.Context, in ProductInput) (Product, er
 	return s.GetProduct(ctx, id)
 }
 
-// UpdateProduct replaces sku, name and price. is_active is kept when omitted.
-// Stock is deliberately not editable here; it only moves through AdjustStock
-// and orders so that every change leaves a movement row.
 func (s *Store) UpdateProduct(ctx context.Context, id int, in ProductInput) (Product, error) {
 	sku, name, err := validateProduct(in, false)
 	if err != nil {
@@ -248,8 +240,6 @@ func (s *Store) DeleteProduct(ctx context.Context, id int) error {
 	if hasHistory {
 		return ErrProductHasHistory
 	}
-	// A movement or order line committed between the check and the delete
-	// still blocks it through the foreign keys.
 	tag, err := s.pool.Exec(ctx, `DELETE FROM products WHERE id = $1`, id)
 	if pgCode(err) == codeForeignKeyViolation {
 		return ErrProductHasHistory
@@ -294,8 +284,6 @@ func validateAdjustment(in StockAdjustment) (*string, error) {
 	return note, verr.orNil()
 }
 
-// AdjustStock guards "out" movements inside the UPDATE itself
-// (stock >= qty), so concurrent adjustments can never drive stock negative.
 func (s *Store) AdjustStock(ctx context.Context, productID int, in StockAdjustment) (Product, Movement, error) {
 	note, err := validateAdjustment(in)
 	if err != nil {

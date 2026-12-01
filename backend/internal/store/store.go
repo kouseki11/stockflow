@@ -9,11 +9,8 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-// LowStockThreshold is inclusive: an active product with stock <= 10 is low.
 const LowStockThreshold = 10
 
-// MaxQty bounds a single movement or order line so stock and totals stay
-// well inside Postgres INTEGER range.
 const MaxQty = 1_000_000
 
 const maxInt32 = 1<<31 - 1
@@ -35,7 +32,7 @@ func (s *Store) inTx(ctx context.Context, fn func(pgx.Tx) error) error {
 	if err != nil {
 		return err
 	}
-	defer tx.Rollback(ctx) //nolint:errcheck // no-op after commit
+	defer tx.Rollback(ctx)
 	if err := fn(tx); err != nil {
 		return err
 	}

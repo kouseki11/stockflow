@@ -9,8 +9,6 @@ import (
 	"stockflow/internal/store"
 )
 
-// runConcurrently fires n requests at once (released together by a barrier)
-// and tallies the status codes.
 func runConcurrently(t *testing.T, n int, req func(i int) (response, error)) map[int]int {
 	t.Helper()
 	var (
@@ -59,7 +57,6 @@ func TestConcurrentOrdersNeverOversell(t *testing.T) {
 	if got := stockOf(t, "HOT"); got != 0 {
 		t.Errorf("HOT stock = %d, want 0", got)
 	}
-	// Rejected orders must not have consumed SIDE either.
 	if got := stockOf(t, "SIDE"); got != 990 {
 		t.Errorf("SIDE stock = %d, want 990", got)
 	}

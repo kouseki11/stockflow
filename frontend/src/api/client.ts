@@ -53,9 +53,6 @@ function parseFieldErrors(value: unknown): FieldError[] | undefined {
   )
 }
 
-// Turns whatever the server sent back on a non-2xx response into an ApiError.
-// Proxies and crashes can return HTML or nothing, so the envelope is checked
-// rather than trusted.
 export function toApiError(status: number, payload: unknown): ApiError {
   const envelope = isRecord(payload) ? payload.error : undefined
   if (isRecord(envelope) && typeof envelope.code === 'string') {

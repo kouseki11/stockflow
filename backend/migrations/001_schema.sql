@@ -25,7 +25,6 @@ CREATE TABLE sales_order_items (
     unit_price INTEGER NOT NULL
 );
 
--- order_id links movements caused by an order (or its cancellation) back to it.
 CREATE TABLE stock_movements (
     id         SERIAL PRIMARY KEY,
     product_id INTEGER NOT NULL REFERENCES products(id),

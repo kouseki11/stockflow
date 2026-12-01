@@ -35,8 +35,6 @@ func writeError(w http.ResponseWriter, status int, body errorBody) {
 	writeJSON(w, status, map[string]errorBody{"error": body})
 }
 
-// writeStoreError maps domain errors to the HTTP error envelope. Anything it
-// does not recognise is logged and returned as an opaque 500.
 func writeStoreError(w http.ResponseWriter, r *http.Request, err error) {
 	var (
 		verr  *store.ValidationError
@@ -101,8 +99,6 @@ func badRequest(w http.ResponseWriter, code, message string) {
 	writeError(w, http.StatusBadRequest, errorBody{Code: code, Message: message})
 }
 
-// decodeJSON rejects unknown fields on purpose: a client sending unit_price
-// or total on an order gets told so instead of having it silently ignored.
 func decodeJSON(w http.ResponseWriter, r *http.Request, dst any) bool {
 	dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, maxBodyBytes))
 	dec.DisallowUnknownFields()
@@ -162,7 +158,6 @@ func pathID(w http.ResponseWriter, r *http.Request) (int, bool) {
 	return id, true
 }
 
-// pageParams parses ?page=&limit=, defaulting to page 1 and 20 per page.
 func pageParams(w http.ResponseWriter, r *http.Request) (page, limit int, ok bool) {
 	page, limit = 1, 20
 	q := r.URL.Query()

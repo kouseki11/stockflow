@@ -127,8 +127,6 @@ func (r response) apiError(t *testing.T) apiError {
 	return e
 }
 
-// call is safe to use from multiple goroutines; it reports failures through
-// the returned error instead of t.Fatal.
 func call(method, path string, body any, headers map[string]string) (response, error) {
 	var reader io.Reader
 	switch b := body.(type) {
