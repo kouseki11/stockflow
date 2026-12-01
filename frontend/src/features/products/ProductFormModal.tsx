@@ -73,7 +73,7 @@ export function ProductFormModal({ product, onClose }: Props) {
             Cancel
           </button>
           <button type="submit" form="product-form" className="button button--primary" disabled={mutation.isPending}>
-            {mutation.isPending ? 'Saving…' : 'Save'}
+            {mutation.isPending ? 'Saving...' : 'Save'}
           </button>
         </>
       }
@@ -101,7 +101,7 @@ export function ProductFormModal({ product, onClose }: Props) {
             )}
           </Field>
         ) : (
-          <p className="muted form-grid__wide">Stock is changed through “Adjust stock” so every change is recorded.</p>
+          <p className="muted form-grid__wide">Stock is changed through "Adjust stock" so every change is recorded.</p>
         )}
         <label className="checkbox form-grid__wide">
           <input type="checkbox" checked={form.isActive} onChange={(e) => update({ isActive: e.target.checked })} />

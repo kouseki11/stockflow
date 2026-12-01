@@ -102,7 +102,7 @@ export function ErrorState({ error, onRetry, retrying }: { error: unknown; onRet
       <p className="state__title">Could not load data</p>
       <p className="state__text">{errorMessage(error)}</p>
       <button type="button" className="button" onClick={onRetry} disabled={retrying}>
-        {retrying ? 'Retrying…' : 'Retry'}
+        {retrying ? 'Retrying...' : 'Retry'}
       </button>
     </div>
   )
@@ -179,7 +179,7 @@ export function Pagination({ page, limit, total, onPage, disabled }: PaginationP
   return (
     <nav className="pagination" aria-label="Pagination">
       <span>
-        {from}–{to} of {total}
+        {from}-{to} of {total}
       </span>
       <div className="pagination__buttons">
         <button type="button" className="button button--small" onClick={() => onPage(page - 1)} disabled={disabled || page <= 1}>

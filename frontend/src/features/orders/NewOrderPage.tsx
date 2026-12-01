@@ -167,7 +167,7 @@ export function NewOrderPage() {
                 <Field
                   label="SKU"
                   error={lineErrors.sku}
-                  hint={product ? `${product.name} · ${formatRupiah(product.price)} · ${formatNumber(product.stock)} in stock` : undefined}
+                  hint={product ? `${product.name} - ${formatRupiah(product.price)} - ${formatNumber(product.stock)} in stock` : undefined}
                 >
                   {(props) => (
                     <input
@@ -250,7 +250,7 @@ export function NewOrderPage() {
             <span className="muted small">Final prices are set by the server.</span>
           </div>
           <button type="submit" className="button button--primary" disabled={mutation.isPending}>
-            {mutation.isPending ? 'Placing order…' : 'Place order'}
+            {mutation.isPending ? 'Placing order...' : 'Place order'}
           </button>
         </div>
       </form>

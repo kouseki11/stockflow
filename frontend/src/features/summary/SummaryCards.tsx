@@ -47,7 +47,7 @@ export function SummaryCards({ onShowLowStock }: { onShowLowStock: () => void })
   }
 
   const s = summary.data
-  const placeholder = '—'
+  const placeholder = '-'
   return (
     <section className="cards" aria-label="Inventory summary" aria-busy={summary.isPending}>
       <Card label="Total products" value={s ? formatNumber(s.total_products) : placeholder} />
@@ -56,7 +56,7 @@ export function SummaryCards({ onShowLowStock }: { onShowLowStock: () => void })
       <Card
         label="Low stock"
         value={s ? formatNumber(s.low_stock_count) : placeholder}
-        detail={s ? `Active, ≤ ${s.low_stock_threshold} units · show` : undefined}
+        detail={s ? `${s.low_stock_threshold} units or less` : undefined}
         tone={s && s.low_stock_count > 0 ? 'warn' : undefined}
         onClick={onShowLowStock}
       />
@@ -65,7 +65,7 @@ export function SummaryCards({ onShowLowStock }: { onShowLowStock: () => void })
         value={sales.data ? formatRupiah(sales.data.revenue) : sales.isError ? 'Unavailable' : placeholder}
         detail={
           sales.data
-            ? `${sales.data.order_count} order(s) · ${formatNumber(sales.data.units_sold)} unit(s)`
+            ? `${sales.data.order_count} order(s) - ${formatNumber(sales.data.units_sold)} unit(s)`
             : undefined
         }
       />

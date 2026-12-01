@@ -155,7 +155,7 @@ function OrderDetail({ order, justCreated }: { order: Order; justCreated: boolea
           title={`Cancel order #${order.id}?`}
           message={`Stock for ${order.items.length} item(s) will be returned to inventory. This cannot be undone.`}
           confirmLabel="Cancel order"
-          pendingLabel="Cancelling…"
+          pendingLabel="Cancelling..."
           tone="danger"
           pending={cancel.isPending}
           error={cancel.error ? errorMessage(cancel.error) : undefined}

@@ -41,7 +41,7 @@ export function DeleteProductDialog({ product, onClose }: { product: Product; on
         </>
       }
       confirmLabel="Delete"
-      pendingLabel="Deleting…"
+      pendingLabel="Deleting..."
       tone="danger"
       pending={remove.isPending || deactivate.isPending}
       error={error ? errorMessage(error) : undefined}
@@ -49,7 +49,7 @@ export function DeleteProductDialog({ product, onClose }: { product: Product; on
         hasHistory &&
         product.is_active && (
           <button type="button" className="button" onClick={() => deactivate.mutate()} disabled={deactivate.isPending}>
-            {deactivate.isPending ? 'Deactivating…' : 'Deactivate instead'}
+            {deactivate.isPending ? 'Deactivating...' : 'Deactivate instead'}
           </button>
         )
       }

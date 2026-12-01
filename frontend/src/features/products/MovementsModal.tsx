@@ -13,7 +13,7 @@ export function MovementsModal({ product, onClose }: { product: Product; onClose
   })
 
   return (
-    <Modal title={`Stock history · ${product.sku}`} onClose={onClose} width="lg">
+    <Modal title={`Stock history - ${product.sku}`} onClose={onClose} width="lg">
       {history.isError ? (
         <ErrorState error={history.error} onRetry={() => void history.refetch()} retrying={history.isFetching} />
       ) : history.data && history.data.data.length === 0 ? (
@@ -36,7 +36,7 @@ export function MovementsModal({ product, onClose }: { product: Product; onClose
                   <tr key={m.id}>
                     <td className="nowrap">{formatDateTime(m.created_at)}</td>
                     <td className={`num movement movement--${m.type}`}>
-                      {m.type === 'in' ? '+' : '−'}
+                      {m.type === 'in' ? '+' : '-'}
                       {formatNumber(m.qty)}
                     </td>
                     <td>
@@ -45,7 +45,7 @@ export function MovementsModal({ product, onClose }: { product: Product; onClose
                           {m.note ?? `Order #${m.order_id}`}
                         </Link>
                       ) : (
-                        (m.note ?? <span className="muted">—</span>)
+                        (m.note ?? <span className="muted">-</span>)
                       )}
                     </td>
                   </tr>

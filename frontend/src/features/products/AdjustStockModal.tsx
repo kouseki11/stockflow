@@ -20,7 +20,7 @@ export function AdjustStockModal({ product, onClose }: { product: Product; onClo
     mutationFn: (input: StockAdjustmentInput) => api.adjustStock(product.id, input),
     onSuccess: async ({ product: updated, movement }) => {
       await invalidateAfterStockChange(queryClient)
-      toast(`${updated.sku}: ${movement.type === 'in' ? '+' : '−'}${movement.qty}, stock is now ${formatNumber(updated.stock)}`)
+      toast(`${updated.sku}: ${movement.type === 'in' ? '+' : '-'}${movement.qty}, stock is now ${formatNumber(updated.stock)}`)
       onClose()
     },
     onError: (err) => {
@@ -58,7 +58,7 @@ export function AdjustStockModal({ product, onClose }: { product: Product; onClo
 
   return (
     <Modal
-      title={`Adjust stock · ${product.sku}`}
+      title={`Adjust stock - ${product.sku}`}
       onClose={onClose}
       busy={mutation.isPending}
       footer={
@@ -67,14 +67,14 @@ export function AdjustStockModal({ product, onClose }: { product: Product; onClo
             Cancel
           </button>
           <button type="submit" form="adjust-stock-form" className="button button--primary" disabled={mutation.isPending}>
-            {mutation.isPending ? 'Saving…' : 'Save adjustment'}
+            {mutation.isPending ? 'Saving...' : 'Save adjustment'}
           </button>
         </>
       }
     >
       <form id="adjust-stock-form" onSubmit={onSubmit} noValidate>
         <p className="muted">
-          {product.name} · current stock <strong>{formatNumber(product.stock)}</strong>
+          {product.name} - current stock <strong>{formatNumber(product.stock)}</strong>
         </p>
 
         <fieldset className="segmented" disabled={mutation.isPending}>
